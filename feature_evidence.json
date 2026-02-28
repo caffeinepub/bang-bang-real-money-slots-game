@@ -1,0 +1,154 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-design-and-apply-a-warm-cohesive-visual-theme-across-the-entire-app-using-friendly-colors-e-g-warm-oranges-soft-greens-creamy-whites-rounded-card-layouts-playful-but-readable-typography-and-a-bottom-or-side-navigation-bar-with-icons-for-each-major-section",
+      "featureTitle": "Design and apply a warm, cohesive visual theme across the entire app using friendly colors (e.g., warm oranges, soft greens, creamy whites), rounded card layouts, playful but readable typography, and a bottom or side navigation bar with icons for each major section.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/Navigation.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-family-profiles-allow-creating-a-family-group-with-a-name-and-adding-individual-family-members-each-with-a-name-avatar-emoji-or-color-and-a-role-e-g-parent-child-store-all-profile-data-in-the-backend",
+      "featureTitle": "Implement family profiles: allow creating a family group with a name, and adding individual family members each with a name, avatar emoji or color, and a role (e.g., Parent, Child). Store all profile data in the backend.",
+      "files": [
+        "frontend/src/components/MemberCard.tsx",
+        "frontend/src/pages/FamilyProfile.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-chores-management-module-allow-creating-chores-with-a-title-assigned-family-member-due-date-and-completion-status-display-chores-in-a-list-grouped-by-member-allow-marking-chores-as-complete-and-adding-new-chores",
+      "featureTitle": "Implement a chores management module: allow creating chores with a title, assigned family member, due date, and completion status. Display chores in a list grouped by member. Allow marking chores as complete and adding new chores.",
+      "files": [
+        "frontend/src/pages/Chores.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shared-family-calendar-allow-adding-events-with-a-title-date-time-and-optional-assigned-family-member-display-events-in-a-monthly-or-weekly-calendar-view-allow-viewing-and-deleting-events",
+      "featureTitle": "Implement a shared family calendar: allow adding events with a title, date, time, and optional assigned family member. Display events in a monthly or weekly calendar view. Allow viewing and deleting events.",
+      "files": [
+        "frontend/src/pages/Calendar.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-mood-tracking-module-allow-each-family-member-to-log-their-mood-for-the-day-using-an-emoji-or-mood-label-e-g-happy-sad-tired-excited-display-today-s-moods-for-all-family-members-on-a-single-view",
+      "featureTitle": "Implement a mood tracking module: allow each family member to log their mood for the day using an emoji or mood label (e.g., Happy, Sad, Tired, Excited). Display today's moods for all family members on a single view.",
+      "files": [
+        "frontend/src/pages/Moods.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-meal-voting-module-allow-any-family-member-to-suggest-a-meal-for-a-given-day-and-all-members-can-vote-thumbs-up-down-or-emoji-reaction-on-suggested-meals-display-the-winning-meal-most-votes-prominently",
+      "featureTitle": "Implement a meal voting module: allow any family member to suggest a meal for a given day, and all members can vote (thumbs up/down or emoji reaction) on suggested meals. Display the winning meal (most votes) prominently.",
+      "files": [
+        "frontend/src/pages/Meals.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shared-shopping-list-module-allow-any-family-member-to-add-items-to-a-shared-list-with-a-name-and-optional-quantity-allow-checking-off-marking-purchased-and-removing-items-from-the-list",
+      "featureTitle": "Implement a shared shopping list module: allow any family member to add items to a shared list with a name and optional quantity. Allow checking off (marking purchased) and removing items from the list.",
+      "files": [
+        "frontend/src/pages/ShoppingList.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-the-generated-hero-banner-image-family-hub-hero-dim-1200x400-png-as-a-decorative-header-on-the-app-s-home-dashboard-screen-loaded-from-frontend-public-assets-generated",
+      "featureTitle": "Render the generated hero banner image (family-hub-hero.dim_1200x400.png) as a decorative header on the app's home/dashboard screen, loaded from frontend/public/assets/generated/.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

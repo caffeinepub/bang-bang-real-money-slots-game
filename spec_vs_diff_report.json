@@ -1,0 +1,69 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T16:52:27.925Z",
+  "summary": "The diff implements all 8 requirements with generally good coverage. The backend Motoko actor in backend/main.mo covers family profiles, chores, events, moods, meal suggestions/voting, and shopping list. The frontend implements all corresponding pages with navigation, theming, and the hero banner. A few specific acceptance criteria have gaps: the meal suggestions list per day relies on local state rather than backend persistence, the vote-once-per-member enforcement is absent, and event deletion is unconfirmed due to truncation.",
+  "missing_requirements": [
+    {
+      "requirement": "Each member can vote once per meal suggestion",
+      "reason": "The Meals.tsx page calls voteMeal with just a mealId and the backend MealSuggestion type only tracks a total vote count (Nat) with no per-member vote tracking to enforce one vote per member per suggestion.",
+      "evidence": [
+        "frontend/src/pages/Meals.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "All meal suggestions for a day are listed with vote counts persisting in the backend",
+      "reason": "Meals.tsx uses localSuggestions (local React state) to display meal suggestions rather than fetching from the backend. The useMealsForDate hook explicitly returns an empty array with a comment noting the backend lacks a getMealsByDate endpoint, so suggestions are lost on page reload.",
+      "evidence": [
+        "frontend/src/pages/Meals.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Events can be deleted",
+      "reason": "No deleteEvent mutation or backend delete call is visible in the Calendar page diff. The Calendar.tsx is truncated and no delete functionality is confirmed in the visible portions.",
+      "evidence": [
+        "frontend/src/pages/Calendar.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "An Angry mood option is included beyond the five specified moods",
+      "reason": "The build request specifies at least Happy, Sad, Tired, Excited, Calm. The implementation adds Angry as a sixth mood option which was not requested.",
+      "evidence": [
+        "frontend/src/lib/utils.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/MemberCard.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/familyContext.tsx",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Calendar.tsx",
+    "frontend/src/pages/Chores.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/FamilyProfile.tsx",
+    "frontend/src/pages/Meals.tsx",
+    "frontend/src/pages/Moods.tsx",
+    "frontend/src/pages/ShoppingList.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

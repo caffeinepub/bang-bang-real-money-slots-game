@@ -1,0 +1,19 @@
+{
+  "frontend/index.html": "HTML entry point with updated title \"FamilyHub\" and Google Fonts import for Nunito and Poppins.",
+  "frontend/src/index.css": "Global styles with warm OKLCH color palette (orange primary, soft green secondary, creamy background) and Nunito/Poppins font base styles.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Nunito/Poppins font families, warm color tokens, custom border radii, and warm shadow utilities.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend operations: family profiles, chores, events, moods, meals, and shopping list with proper cache invalidation.",
+  "frontend/src/lib/utils.ts": "Utility functions for class merging, role formatting, date/nanosecond conversion, mood options/helpers, and time formatting.",
+  "frontend/src/lib/familyContext.tsx": "React context provider for sharing family ID and profile state across all pages, with localStorage persistence.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup for all 7 routes, wrapped in ThemeProvider and FamilyProvider.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper with main content area, desktop sidebar spacing, and footer with caffeine.ai attribution.",
+  "frontend/src/components/Navigation.tsx": "Responsive navigation with desktop sidebar and mobile bottom nav bar, with active route highlighting.",
+  "frontend/src/components/MemberCard.tsx": "Reusable family member card showing avatar emoji, name, and role badge in compact or full variants.",
+  "frontend/src/pages/Dashboard.tsx": "Home dashboard with hero banner image, welcome message, quick-access section cards, and family member chips.",
+  "frontend/src/pages/FamilyProfile.tsx": "Family profile page for creating a family group and adding members with avatar/role selection, persisted via backend.",
+  "frontend/src/pages/Chores.tsx": "Chores management page grouped by family member with add chore dialog, completion checkboxes, and overdue indicators.",
+  "frontend/src/pages/Calendar.tsx": "Monthly calendar grid with event indicators, day selection, event detail panel, and add event dialog with optional member assignment.",
+  "frontend/src/pages/Moods.tsx": "Mood tracking page with emoji mood selector per member and today's mood summary grid for all family members.",
+  "frontend/src/pages/Meals.tsx": "Meal voting page with date navigation, meal suggestion form, vote buttons, and winning meal trophy display.",
+  "frontend/src/pages/ShoppingList.tsx": "Shared shopping list with add item form, purchase checkboxes, quantity display, and item removal, split into pending/purchased sections."
+}

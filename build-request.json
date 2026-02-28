@@ -1,0 +1,155 @@
+{
+  "kind": "build_request",
+  "title": "Family Organization App — Full Initial Build",
+  "projectName": "FamilyHub",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Design and apply a warm, cohesive visual theme across the entire app using friendly colors (e.g., warm oranges, soft greens, creamy whites), rounded card layouts, playful but readable typography, and a bottom or side navigation bar with icons for each major section.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All major sections share a consistent color palette and typography",
+        "Navigation bar is visible on all pages with labeled icons for each section",
+        "Cards and interactive elements use rounded corners and clear visual hierarchy"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement family profiles: allow creating a family group with a name, and adding individual family members each with a name, avatar emoji or color, and a role (e.g., Parent, Child). Store all profile data in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can create a family group with a name",
+        "User can add family members with name, avatar/color, and role",
+        "Family members are listed on a profile/home screen",
+        "Data persists in the backend across sessions"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a chores management module: allow creating chores with a title, assigned family member, due date, and completion status. Display chores in a list grouped by member. Allow marking chores as complete and adding new chores.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chores can be created with title, assignee, and due date",
+        "Chores list shows all tasks grouped by assigned member",
+        "Each chore can be marked complete/incomplete",
+        "Completed chores are visually distinguished",
+        "Chore data persists in the backend"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a shared family calendar: allow adding events with a title, date, time, and optional assigned family member. Display events in a monthly or weekly calendar view. Allow viewing and deleting events.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Events can be added with title, date, time, and optional member assignment",
+        "Calendar displays events in a monthly or weekly grid layout",
+        "Clicking a date shows events for that day",
+        "Events can be deleted",
+        "Event data persists in the backend"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a mood tracking module: allow each family member to log their mood for the day using an emoji or mood label (e.g., Happy, Sad, Tired, Excited). Display today's moods for all family members on a single view.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each family member can select and submit a mood for today",
+        "Available moods include at least: Happy, Sad, Tired, Excited, Calm",
+        "A summary view shows all members' moods for the current day",
+        "Mood entries are stored in the backend"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a meal voting module: allow any family member to suggest a meal for a given day, and all members can vote (thumbs up/down or emoji reaction) on suggested meals. Display the winning meal (most votes) prominently.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Family members can suggest meals with a name and target date",
+        "All suggestions for a day are listed with vote counts",
+        "Each member can vote once per meal suggestion",
+        "The meal with the highest votes is highlighted as the top pick",
+        "Suggestions and votes persist in the backend"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a shared shopping list module: allow any family member to add items to a shared list with a name and optional quantity. Allow checking off (marking purchased) and removing items from the list.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Items can be added with a name and optional quantity",
+        "All items are shown in a shared list visible to all members",
+        "Items can be checked off as purchased",
+        "Checked items are visually distinguished and can be cleared or removed",
+        "Shopping list data persists in the backend"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Render the generated hero banner image (family-hub-hero.dim_1200x400.png) as a decorative header on the app's home/dashboard screen, loaded from frontend/public/assets/generated/.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The hero banner image is displayed at the top of the home/dashboard page",
+        "Image is loaded from frontend/public/assets/generated/"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor in backend/main.mo",
+    "Do not edit any files under frontend/src/hooks/ or frontend/src/components/ui",
+    "Do not integrate any external APIs or third-party authentication"
+  ],
+  "nonGoals": [
+    "Real-time push notifications or WebSocket-based updates",
+    "Internet Identity or any authentication system",
+    "Email or SMS reminders",
+    "External calendar integration such as Google Calendar",
+    "Payment or subscription features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm and cheerful family organization app hero banner illustration with colorful icons representing a calendar, chores checklist, meals, shopping cart, and smiling family silhouettes on a soft orange and green gradient background (family-hub-hero.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}

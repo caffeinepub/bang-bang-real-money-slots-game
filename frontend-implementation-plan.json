@@ -1,0 +1,229 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Family Organization App — Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply warm, cohesive visual theme with friendly colors, rounded layouts, and navigation bar",
+      "acceptanceCriteria": [
+        "All major sections share a consistent color palette and typography",
+        "Navigation bar is visible on all pages with labeled icons for each section",
+        "Cards and interactive elements use rounded corners and clear visual hierarchy"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the warm color palette (warm oranges, soft greens, creamy whites) and set global typography styles with playful but readable fonts. Establish base styles for rounded cards and interactive elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include custom colors (warm orange, soft green, creamy white shades) and configure default border radius for rounded layouts. Add font family configuration for playful typography."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create a navigation bar component with icons and labels for each major section: Family, Chores, Calendar, Moods, Meals, Shopping. Use React Router Link components for navigation. Style with warm theme colors and position as bottom or side navigation."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout wrapper component that includes the Navigation component and wraps page content. Ensure consistent spacing and applies the warm theme background."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement family profiles UI for creating family groups and adding members",
+      "acceptanceCriteria": [
+        "User can create a family group with a name",
+        "User can add family members with name, avatar/color, and role",
+        "Family members are listed on a profile/home screen",
+        "Data persists in the backend across sessions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/FamilyProfile.tsx",
+          "operation": "create",
+          "description": "Create a family profile page that displays the family name and lists all family members with their avatar, name, and role. Include a form to create a new family profile (if none exists) by calling backend.createFamilyProfile. Show member cards in a grid layout with rounded corners and warm colors."
+        },
+        {
+          "path": "frontend/src/components/AddMemberForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for adding family members with fields for name, avatar (emoji or color picker), and role selection (Parent, Child, Other). On submit, call backend.addFamilyMember with the familyId and form data. Use shadcn/ui form components for consistent styling."
+        },
+        {
+          "path": "frontend/src/components/MemberCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable member card component that displays a family member's avatar, name, and role with rounded borders and warm styling. This component will be used across multiple modules."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement chores management UI with list, creation, and completion toggle",
+      "acceptanceCriteria": [
+        "Chores can be created with title, assignee, and due date",
+        "Chores list shows all tasks grouped by assigned member",
+        "Each chore can be marked complete/incomplete",
+        "Completed chores are visually distinguished",
+        "Chore data persists in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Chores.tsx",
+          "operation": "create",
+          "description": "Create a chores page that fetches and displays all chores grouped by assigned family member. For each member, call backend.getChoresByMember(memberId) and render a section with their chores. Include a button to open the add chore form. Display completed chores with strikethrough or muted styling."
+        },
+        {
+          "path": "frontend/src/components/AddChoreForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for adding chores with fields for title, assignee (dropdown of family members), and due date (date picker). On submit, call backend.createChore with the form data. Use shadcn/ui form components and date picker."
+        },
+        {
+          "path": "frontend/src/components/ChoreItem.tsx",
+          "operation": "create",
+          "description": "Create a chore item component that displays chore title, due date, and a checkbox for completion status. On checkbox toggle, call backend.markChoreComplete(id) to update the status. Apply visual distinction (strikethrough, opacity) for completed chores."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement shared family calendar UI with event creation, display, and deletion",
+      "acceptanceCriteria": [
+        "Events can be added with title, date, time, and optional member assignment",
+        "Calendar displays events in a monthly or weekly grid layout",
+        "Clicking a date shows events for that day",
+        "Events can be deleted",
+        "Event data persists in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Calendar.tsx",
+          "operation": "create",
+          "description": "Create a calendar page with a monthly grid view showing dates. Fetch events for the current month by calling backend.getEventsInRange(startDate, endDate). Display event indicators on dates that have events. Include a modal or side panel to show events for a selected date and a button to add new events."
+        },
+        {
+          "path": "frontend/src/components/CalendarGrid.tsx",
+          "operation": "create",
+          "description": "Create a calendar grid component that renders a monthly view with day cells. Each cell shows the date number and indicators for events on that day. Handle date selection to show events in a detail view. Style with rounded cells and warm colors."
+        },
+        {
+          "path": "frontend/src/components/AddEventForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for adding events with fields for title, date (date picker), time (time input), and optional assignee (dropdown of family members). On submit, call backend.createEvent with the form data, passing null for assignedTo if not selected."
+        },
+        {
+          "path": "frontend/src/components/EventList.tsx",
+          "operation": "create",
+          "description": "Create an event list component that displays events for a selected date with title, time, and assigned member. Include a delete button for each event that calls backend.deleteEvent (note: verify backend method availability or use appropriate backend capability)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement mood tracking UI for daily mood logging and summary view",
+      "acceptanceCriteria": [
+        "Each family member can select and submit a mood for today",
+        "Available moods include at least: Happy, Sad, Tired, Excited, Calm",
+        "A summary view shows all members' moods for the current day",
+        "Mood entries are stored in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Moods.tsx",
+          "operation": "create",
+          "description": "Create a moods page that fetches and displays today's mood entries for all family members by calling backend.getTodayMoods(). Show each member's avatar, name, and current mood. Include a section where each member can select and log their mood for today."
+        },
+        {
+          "path": "frontend/src/components/MoodSelector.tsx",
+          "operation": "create",
+          "description": "Create a mood selector component that displays mood options (Happy, Sad, Tired, Excited, Calm) as emoji buttons or labeled cards. On selection, call backend.logMood(memberId, mood) to save the entry. Style with warm colors and large, tappable buttons."
+        },
+        {
+          "path": "frontend/src/components/MoodSummary.tsx",
+          "operation": "create",
+          "description": "Create a mood summary component that displays all family members' moods for today in a grid or list layout. Show member avatar, name, and mood emoji/label in rounded cards with warm styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement meal voting UI with suggestions, voting, and winner display",
+      "acceptanceCriteria": [
+        "Family members can suggest meals with a name and target date",
+        "All suggestions for a day are listed with vote counts",
+        "Each member can vote once per meal suggestion",
+        "The meal with the highest votes is highlighted as the top pick",
+        "Suggestions and votes persist in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Meals.tsx",
+          "operation": "create",
+          "description": "Create a meals page that allows selecting a date and displays meal suggestions for that date. Fetch the winning meal by calling backend.getWinningMeal(date) and highlight it prominently at the top. List all meal suggestions with vote counts and voting buttons. Include a form to suggest new meals."
+        },
+        {
+          "path": "frontend/src/components/MealSuggestionForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for suggesting meals with fields for meal name, suggested by (dropdown of family members), and target date (date picker). On submit, call backend.suggestMeal(meal, suggestedBy, date) to create the suggestion."
+        },
+        {
+          "path": "frontend/src/components/MealVoteCard.tsx",
+          "operation": "create",
+          "description": "Create a meal vote card component that displays a meal suggestion with name, suggester, vote count, and a vote button. On vote button click, call backend.voteMeal(mealId) to register the vote. Use warm styling and highlight the winning meal with a special badge or border."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement shared shopping list UI with item addition, purchase marking, and removal",
+      "acceptanceCriteria": [
+        "Items can be added with a name and optional quantity",
+        "All items are shown in a shared list visible to all members",
+        "Items can be checked off as purchased",
+        "Checked items are visually distinguished and can be cleared or removed",
+        "Shopping list data persists in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ShoppingList.tsx",
+          "operation": "create",
+          "description": "Create a shopping list page that fetches and displays all items by calling backend.getShoppingList(). Show items in a list with checkboxes for purchase status. Include a form to add new items and buttons to remove items. Apply visual distinction (strikethrough, muted color) to purchased items."
+        },
+        {
+          "path": "frontend/src/components/AddItemForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for adding shopping items with fields for item name and optional quantity (number input). On submit, call backend.addShoppingItem(name, quantity) to add the item to the list."
+        },
+        {
+          "path": "frontend/src/components/ShoppingItem.tsx",
+          "operation": "create",
+          "description": "Create a shopping item component that displays item name, quantity, and a checkbox for purchase status. On checkbox toggle, call backend.markItemPurchased(id) to update the status. Include a delete button that calls backend.removeItem(id) to remove the item. Style with rounded borders and warm colors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Render the generated hero banner image on the home/dashboard screen",
+      "acceptanceCriteria": [
+        "The hero banner image is displayed at the top of the home/dashboard page",
+        "Image is loaded from frontend/public/assets/generated/"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create a dashboard/home page that displays the hero banner image frontend/public/assets/generated/family-hub-hero.dim_1200x400.png at the top using an img element. Below the banner, show a welcome message and quick links or summary cards for each major section (Family, Chores, Calendar, Moods, Meals, Shopping). Style with warm theme colors and rounded cards."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Set up React Router with routes for all pages: Dashboard (/), FamilyProfile (/family), Chores (/chores), Calendar (/calendar), Moods (/moods), Meals (/meals), ShoppingList (/shopping). Wrap routes in the Layout component to include the Navigation bar on all pages."
+        }
+      ]
+    }
+  ]
+}

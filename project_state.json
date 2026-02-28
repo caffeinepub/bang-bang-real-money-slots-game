@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "An all-in-one family organization app with chores management, shared calendar, mood tracking, meal voting, shopping lists, and family profiles.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Warm and cheerful family organization app hero banner illustration with colorful icons representing a calendar, chores checklist, meals, shopping cart, and smiling family silhouettes on a soft orange and green gradient background (family-hub-hero.dim_1200x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-design-and-apply-a-warm-cohesive-visual-theme-across-the-entire-app-using-friendly-colors-e-g-warm-oranges-soft-greens-creamy-whites-rounded-card-layouts-playful-but-readable-typography-and-a-bottom-or-side-navigation-bar-with-icons-for-each-major-section",
+      "title": "Design and apply a warm, cohesive visual theme across the entire app using friendly colors (e.g., warm oranges, soft greens, creamy whites), rounded card layouts, playful but readable typography, and a bottom or side navigation bar with icons for each major section.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-family-profiles-allow-creating-a-family-group-with-a-name-and-adding-individual-family-members-each-with-a-name-avatar-emoji-or-color-and-a-role-e-g-parent-child-store-all-profile-data-in-the-backend",
+      "title": "Implement family profiles: allow creating a family group with a name, and adding individual family members each with a name, avatar emoji or color, and a role (e.g., Parent, Child). Store all profile data in the backend.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-chores-management-module-allow-creating-chores-with-a-title-assigned-family-member-due-date-and-completion-status-display-chores-in-a-list-grouped-by-member-allow-marking-chores-as-complete-and-adding-new-chores",
+      "title": "Implement a chores management module: allow creating chores with a title, assigned family member, due date, and completion status. Display chores in a list grouped by member. Allow marking chores as complete and adding new chores.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shared-family-calendar-allow-adding-events-with-a-title-date-time-and-optional-assigned-family-member-display-events-in-a-monthly-or-weekly-calendar-view-allow-viewing-and-deleting-events",
+      "title": "Implement a shared family calendar: allow adding events with a title, date, time, and optional assigned family member. Display events in a monthly or weekly calendar view. Allow viewing and deleting events.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-mood-tracking-module-allow-each-family-member-to-log-their-mood-for-the-day-using-an-emoji-or-mood-label-e-g-happy-sad-tired-excited-display-today-s-moods-for-all-family-members-on-a-single-view",
+      "title": "Implement a mood tracking module: allow each family member to log their mood for the day using an emoji or mood label (e.g., Happy, Sad, Tired, Excited). Display today's moods for all family members on a single view.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-meal-voting-module-allow-any-family-member-to-suggest-a-meal-for-a-given-day-and-all-members-can-vote-thumbs-up-down-or-emoji-reaction-on-suggested-meals-display-the-winning-meal-most-votes-prominently",
+      "title": "Implement a meal voting module: allow any family member to suggest a meal for a given day, and all members can vote (thumbs up/down or emoji reaction) on suggested meals. Display the winning meal (most votes) prominently.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shared-shopping-list-module-allow-any-family-member-to-add-items-to-a-shared-list-with-a-name-and-optional-quantity-allow-checking-off-marking-purchased-and-removing-items-from-the-list",
+      "title": "Implement a shared shopping list module: allow any family member to add items to a shared list with a name and optional quantity. Allow checking off (marking purchased) and removing items from the list.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-the-generated-hero-banner-image-family-hub-hero-dim-1200x400-png-as-a-decorative-header-on-the-app-s-home-dashboard-screen-loaded-from-frontend-public-assets-generated",
+      "title": "Render the generated hero banner image (family-hub-hero.dim_1200x400.png) as a decorative header on the app's home/dashboard screen, loaded from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Chores management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Shared calendar",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Mood tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Meal voting",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Shopping lists",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Family profiles",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Bang Bang Real Money Slots",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
